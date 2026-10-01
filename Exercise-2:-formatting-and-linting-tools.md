@@ -12,7 +12,10 @@ For more information about VS Code workspaces, check the [Microsoft documentatio
 
 ## PyCharm
 
-TBA
+> [!NOTE]
+> Although PyCharm can be used in this workshop and is the main editor of choise for Joona, only basics are covered since this workshop focuses on using VsCode
+
+With PyCharm, just open the folder. Virtual environment will be found automatically.
 
 ---
 
