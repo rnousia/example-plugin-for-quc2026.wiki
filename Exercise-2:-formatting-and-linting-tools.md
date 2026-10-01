@@ -32,6 +32,18 @@ After the workspace has been loaded, VS Code should prompt you to install the re
 extensions can be installed via Extensions Panel's `Recommended` section. Extensions are needed for the code
 formatting and linting to work in the next step.
 
+> [!NOTE]
+> Newer VsCode versions might start the project in restricted mode
+> 
+> <img width="341" height="52" alt="image" src="https://github.com/user-attachments/assets/6dc71cde-5cb0-4c08-a6a5-3a66a920b2c3" />
+> 
+> In this case, just click on the _Restricted Mode_ button and confirm with "Trust"
+
+If warning dialog displays invalid Python Interpreter, just select one from the list:
+<img width="886" height="283" alt="image" src="https://github.com/user-attachments/assets/b1d60b30-3b2d-4c35-a308-147479aaa606" />
+
+
+
 ---
 
 # Step 2: Install dependencies if needed
