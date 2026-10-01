@@ -103,3 +103,4 @@ to create a base for a QGIS plugin (we have already installed necessary tools so
 uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git .
 ```
 
+Feel free to add any answers you like to the questions.
