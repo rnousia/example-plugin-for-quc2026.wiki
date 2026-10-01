@@ -2,6 +2,8 @@
 
 [Install uv](https://docs.astral.sh/uv/getting-started/installation/) as a standalone tool.
 
+<details><summary>BACKUP: If cannot install as a standalone...</summary>
+
 If there is no system python installed (e.g. if Windows is used), QGIS python can be used to make virtual environment for the next step.
 Create a parent directory for the workshop plugin first:
 
@@ -16,7 +18,6 @@ Create a python virtual environment (this can be created without `--system-site-
 C:\<QGIS installation directory>\apps\Python312\python.exe -m venv .venv-tools
 ```
 
-> [!TIP]
 > QGIS installation directory is typically either `C:/Program Files/QGIS x.x` or `C:/OSGeo4W/`
 
 
@@ -25,22 +26,30 @@ Activate and install `uv`:
 .venv-tools\Scripts\activate
 pip install uv
 ```
+---
+</details>
+
 
 ---
+<!-- This might not be needed at all
+# Step 1.5: Install qgis-venv-creator
 
-# Step 2: Install qgis-venv-creator
+If you have succesfully installed `uv` globally in previous step, you don't need to install qgis-venv-creator.
 
-Install [qgis-venv-creator](https://github.com/GispoCoding/qgis-venv-creator#installation) as a standalone tool.
+<details><summary>BACKUP: if uv was not installed globally...</summary>
 
-Or if `.venv-tools` was created in previous step, you can install qgis-venv-creator using pip (make sure `.venv-tools` is active):
+Using `.venv-tools` that was created in previous step, you can install qgis-venv-creator using pip (make sure `.venv-tools` is active):
 
 ```bash
 uv pip install qgis-venv-creator
 ```
 
----
+</details>
 
-# Step 3: Create QGIS-aware Python virtual environment using qgis-venv-creator
+---
+-->
+
+# Step 2: Create QGIS-aware Python virtual environment using qgis-venv-creator
 
 Create a new folder where the example plugin will be created from template and
 navigate to the created folder:
@@ -55,17 +64,19 @@ The `qgis-venv-creator` tool should find all QGIS installations
 available in your system to choose from:
 
 ```bash
-create-qgis-venv
+uvx --from qgis-venv-creator create-qgis-venv
 ```
 
 ---
-
-# Step 4: Install copier
+<!--
+# Step 2.5: Install copier
 
 Activate the virtual environment generated in the previous step. On Linux, use:
 
 ```bash
 source .venv/bin/activate
+# or
+# . .venv/bin/activate
 ```
 
 Alternatively, on Windows:
@@ -81,13 +92,14 @@ pip install copier
 ```
 
 ---
+-->
 
-# Step 5: Create a QGIS plugin from template
+# Step 3: Create a QGIS plugin from template
 
 Use the [qgis-plugin-copier-template](https://github.com/osgeosuomi/qgis-plugin-copier-template#creating-a-new-qgis-plugin-project-from-the-template)
 to create a base for a QGIS plugin (we have already installed necessary tools so only `copier copy` is needed):
 
 ```bash
-copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git .
+uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git .
 ```
 
