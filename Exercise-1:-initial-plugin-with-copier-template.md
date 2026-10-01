@@ -103,4 +103,7 @@ to create a base for a QGIS plugin (we have already installed necessary tools so
 uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git .
 ```
 
-As for the name of the plugin, type "Example Plugin". Otherwise feel free to add any answers you would like to the questions.
+* As for the name of the plugin, type **Example Plugin**
+* Is the plugin a component of a monorepo: **No**
+
+Otherwise feel free to add any answers you like.
