@@ -110,6 +110,10 @@ uv sync
 uv run prek install
 ```
 
+>[!TIP]
+> Installing pre-commit hooks may fail if folder is not yet initialized
+> as a Git repository. In that case, run `git init` first.
+
 ---
 
 # Step 4: Start the plugin
