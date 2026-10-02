@@ -123,7 +123,7 @@ cp .env.example .env
 Edit the file with a text editor:
 
 ```bash
-node .env
+notepad .env
 ```
 And set the `QGIS_EXECUTABLE_PATH` to point out to your QGIS exe.
 
