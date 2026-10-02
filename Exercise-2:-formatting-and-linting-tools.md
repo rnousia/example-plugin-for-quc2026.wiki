@@ -62,16 +62,6 @@ If `uv sync` command was not run during exercise 1, do it now:
 uv sync
 ```
 
-Install `prek` also, to run pre-commit hooks later:
-
-```bash
-prek install
-```
-
->[!TIP]
-> Installing pre-commit hooks may fail if folder is not yet initialized
-> as a Git repository. In that case, run `git init` first.
-
 ---
 
 # Step 3: Verify linting and formatting works
@@ -79,8 +69,9 @@ prek install
 Try making changes for example to `plugin.py` file. Formatting will happen after file
 is saved manually (autosave will not format files) so try `Ctrl+S` to see what happens.
 
+## Troubleshoot
 
-## If formatting does not work
+### If formatting does not work
 
 1. Make sure the Python interpreter is selected (there should be python version shown in the lower right corner)
 
@@ -91,7 +82,7 @@ is saved manually (autosave will not format files) so try `Ctrl+S` to see what h
 > <img width="400" alt="image" src="https://github.com/user-attachments/assets/9af0e433-db70-4376-9610-eaefd22e3fb6" />
 
 3. Sometimes it might help to reload the window or restart extensions
->  * On Windows Ctrl + Shift + P opens the Command Palette where all the VS Code command can be run
+>  * Ctrl + Shift + P opens the Command Palette where all the VS Code commands can be run
 >    * `Developer: Reload Window`
 >    * `Ruff: Restart Server`
 
