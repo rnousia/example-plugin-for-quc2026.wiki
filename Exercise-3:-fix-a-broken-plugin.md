@@ -74,6 +74,14 @@ git checkout raster-bug
 
 Try to catch the same bug using debugger and unit tests. Use `test\map_tool\test_painter_tool.py::test_paint_layer_at_location_does_nothing_if_raster_clicked` as a starting point.
 
+A test can be debugged by right-clicking the play button left from the test function and selecting "Debug Test":
+
+<img width="500" alt="iamge" src="https://github.com/user-attachments/assets/5d73ca64-8387-4f39-9cc8-78881497c2c6" />
+
+>
+>[!NOTE]
+> Remember to add a breakpoint first on some line of the test (this can be done by clicking left of the line numbers -> red dot appears)
+
 The test is intentionally incomplete. Use the debugger to check which QgsPointXY to pass to the function to replicate the bug with the test.
 
 When you get the test to fail, try to come up a solution to fix the bug. The test should pass when the plugin is fixed. Use Plugin Reloader to test your changes to the plugin code without needing to restart QGIS.
