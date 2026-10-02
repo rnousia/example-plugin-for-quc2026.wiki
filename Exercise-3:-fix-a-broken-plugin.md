@@ -34,17 +34,22 @@ code painter-plugin.code-workspace
 
 ---
 
-# Step 2: Install Plugin Reloader
+# Step 2: Install Plugin Reloader and test the example plugin
 
-Open QGIS plugin:
+Open QGIS with the plugin loaded:
 
 ```bash
 qpdt s
 ```
 
-Install PluginReloader from the QGIS plugin repository
+Install Plugin Reloader from the QGIS plugin repository (Plugins -> Manage and Install Plugins... -> Search for "Plugin reloader":
 
-Some data has been added to a geopackage found in the folder `example`. Add it to the map canvas and test what happens with if you use the example map tool called painter tool <img width="30" alt="painter tool icon" src="https://github.com/user-attachments/assets/86484919-25ce-4fec-b87e-7807d460deea" />.
+<img width="627" alt="image" src="https://github.com/user-attachments/assets/ec6116ec-75a5-42a0-96a4-46d2fdce8596" />
+
+
+## Try out the example plugin
+
+Some data has been added to a geopackage found in the repository's folder `example`. Add it to the map canvas and test what happens if you use the example map tool called painter tool <img width="30" alt="painter tool icon" src="https://github.com/user-attachments/assets/86484919-25ce-4fec-b87e-7807d460deea" />.
 
 
 ---
@@ -71,7 +76,7 @@ Try to catch the same bug using debugger and unit tests. Use `test\map_tool\test
 
 The test is intentionally incomplete. Use the debugger to check which QgsPointXY to pass to the function to replicate the bug with the test.
 
-When you get the test to fail, try to come up a solution to fix the bug. If the bug is fixed the test should pass.
+When you get the test to fail, try to come up a solution to fix the bug. The test should pass when the plugin is fixed. Use Plugin Reloader to test your changes to the plugin code without needing to restart QGIS.
 
 ---
 
@@ -91,4 +96,14 @@ Afterwards the button should be visible again:
 
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/b2d1607a-e834-4e0e-852f-acc685e096b4" />
 
+---
 
+# Step 5: Debugging a bug causing QGIS to crash
+
+Checkout to a version of the plugin having a bug causing QGIS to crash:
+
+```bash
+git checkout qgis-crash-bug
+```
+
+Investigate the plugin behaviour first by using the plugin in QGIS and the by running the tests. Try to fix the bug.
