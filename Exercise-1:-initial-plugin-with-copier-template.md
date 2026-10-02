@@ -100,13 +100,40 @@ Use the [qgis-plugin-copier-template](https://github.com/osgeosuomi/qgis-plugin-
 to create a base for a QGIS plugin (we have already installed necessary tools so only `copier copy` is needed):
 
 ```bash
-uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git .
+uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git . --data qgis_plugin_name="Example Plugin" --data qgis_plugin_class=ExamplePlugin --data qgis_plugin_module=example_plugin --data qgis_plugin_description="Workhsop example" --data qgis_plugin_about="Workshop example" --data qgis_version=QGIS3 --data setup_translations=true --data type_checking_library=ty --data plugin_metadata_email=workhsop@com --data plugin_metadata_repository_url=https://example-plugin-for-quc2026.github.com --data is_monorepo_component=false --data insert_copyright_header=false --data add_github_workflows=true --data min_code_coverage=80
 ```
 
-* _As for the name of the plugin_: **Example Plugin**
-* _Is the plugin a component of a monorepo_: **No**
-* _Email address_: something with "@"
-* _URL of the plugin_: something with https://
+Afterwards run the recommended commands:
+
+```bash
+uv sync
+uv run prek install
+```
+
+---
+
+# Step 4: Start the plugin
+
+Create `.env` file by copying the example file:
+
+```bash
+cp .env.example .env
+```
+
+Edit the file with a text editor:
+
+```bash
+node .env
+```
+And set the `QGIS_EXECUTABLE_PATH` to point out to your QGIS exe.
+
+> [!TIP]
+> On Windows QGIS binary is typically found under `C:/Program Files/QGIS x.x/bin` or `C:/OSGeo4W/bin`
+
+Then start the plugin in development mode:
+
+```bash
+uv run qpdt s
+```
 
 
-Otherwise feel free to add any answers you like.
