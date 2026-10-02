@@ -48,6 +48,7 @@ If warning dialog displays invalid Python Interpreter, just select one from the 
 
 # Step 2: Install dependencies if needed
 
+
 Linting and formatting tools need to be installed in the virtual environment for VS Code extensions to be able to use them.
 
 If `uv sync` command was not run during exercise 1, do it now:
