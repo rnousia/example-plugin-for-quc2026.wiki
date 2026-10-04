@@ -1,9 +1,5 @@
 # QUC2026 Level up your QGIS plugin development skills - Workshop exercises
 
-This repository and wiki pages contains exercises for the workshop. 
-No need to check the exercises in advance, but please see that you have the 
-following when you arrive to the Workshop.
-
 
 ## Prerequisites
 
