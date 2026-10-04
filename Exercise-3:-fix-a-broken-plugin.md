@@ -1,6 +1,6 @@
 # Step 1: Check out a plugin repository with a bug
 
-Close VS Code for now and run the following commands to get the setup for the next exercise.
+Run the following commands in Vs Code terminal to get the setup for the next exercise.
 
 Add the workshop repository as the remote origin (run `git init` first if not done already):
 
@@ -24,12 +24,6 @@ Install dependencies:
 
 ```bash
 uv sync
-```
-
-Open VS Code workspace:
-
-```bash
-code painter-plugin.code-workspace
 ```
 
 ---
