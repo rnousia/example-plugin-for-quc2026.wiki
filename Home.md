@@ -5,5 +5,5 @@ Welcome to the example-plugin-for-quc2026 wiki!
 Before you begin, make sure you have installed:
 
 - Git
-- QGIS 3.40 or higher (but not QGIS 4)
-- An IDE (recommended: VS Code or PyCharm)
+- QGIS 3.40 or QGIS 3.44
+- A code editor (examples and exercises use VS Code)
