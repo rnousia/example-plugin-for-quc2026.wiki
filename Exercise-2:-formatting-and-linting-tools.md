@@ -24,7 +24,7 @@ With PyCharm, just open the folder. Virtual environment will be found automatica
 From terminal/command line:
 
 ```bash
-code example-plugin.code-workspace
+code painter-plugin.code-workspace
 ```
 
 Or, you can open the folder in VS Code, select workspace file and click button `Open Workspace`.
@@ -102,3 +102,8 @@ Make a commmit (`prek` should install hooks which will take some time on the fir
 ```bash
 git commit -m "wip: message shall not pass"
 ```
+
+> [!Note]
+> Prek checks will modify the files a bit, so run last previous commands again to get to the `gitlint` part of the checks.
+
+Then try with a correct conventional commit message (see the suggestion provided by `gitlint`).
