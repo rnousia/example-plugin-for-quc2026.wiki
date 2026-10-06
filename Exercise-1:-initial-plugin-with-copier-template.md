@@ -67,6 +67,18 @@ available in your system to choose from:
 uvx --from qgis-venv-creator create-qgis-venv
 ```
 
+
+> [!TIP]
+> With Linux, you can also run just: 
+> ```bash
+> python -m venv --system-site-packages 
+> ```
+> With Mac OS run the following instead:
+> ```bash
+> uvx --from git+https://github.com/cofactor-company/qgis-venv-creator@mac-support-2 create-qgis-venv
+> ```
+
+
 ---
 <!--
 # Step 2.5: Install copier
@@ -100,12 +112,13 @@ Use the [qgis-plugin-copier-template](https://github.com/osgeosuomi/qgis-plugin-
 to create a base for a QGIS plugin (we have already installed necessary tools so only `copier copy` is needed):
 
 ```bash
-uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git . --data qgis_plugin_name="Painter Plugin" --data qgis_plugin_class=PainterPlugin --data qgis_plugin_module=painter_plugin--data qgis_plugin_description="Workhsop example" --data qgis_plugin_about="Workshop example" --data qgis_version=QGIS3 --data setup_translations=true --data type_checking_library=ty --data plugin_metadata_email=workhsop@com --data plugin_metadata_repository_url=https://example-plugin-for-quc2026.github.com --data is_monorepo_component=false --data insert_copyright_header=false --data add_github_workflows=true --data min_code_coverage=80
+uvx copier copy --answers-file .copier-answers.qgis-plugin.yml https://github.com/osgeosuomi/qgis-plugin-copier-template.git . --data qgis_plugin_name="Painter Plugin" --data qgis_plugin_class=PainterPlugin --data qgis_plugin_module=painter_plugin --data qgis_plugin_description="Workshop example" --data qgis_plugin_about="Workshop example" --data qgis_version=QGIS3 --data setup_translations=true --data type_checking_library=ty --data plugin_metadata_email=workhsop@com --data plugin_metadata_repository_url=https://example-plugin-for-quc2026.github.com --data is_monorepo_component=false --data insert_copyright_header=false --data add_github_workflows=true --data min_code_coverage=80
 ```
 
 Afterwards run the recommended commands:
 
 ```bash
+git init
 uv sync
 uv run prek install
 ```
@@ -126,13 +139,20 @@ cp .env.example .env
 
 Edit the file with a text editor:
 
+<details><summary>On Windows</summary>
+
 ```bash
 notepad .env
 ```
-And set the `QGIS_EXECUTABLE_PATH` to point out to your QGIS exe.
+
+</details>
+
+And set the `QGIS_EXECUTABLE_PATH` to point out to your QGIS binary.
 
 > [!TIP]
-> On Windows QGIS binary is typically found under `C:/Program Files/QGIS x.x/bin` or `C:/OSGeo4W/bin`
+> On Windows QGIS binary is typically found under `C:/Program Files/QGIS x.x/bin` or `C:/OSGeo4W/bin`<br/>
+> On Linux it is typically `/usr/bin/qgis`<br/>
+> On Mac Os it is typically: `/Applications/QGIS.app/Contents/MacOS/QGIS
 
 Then start the plugin in development mode:
 
