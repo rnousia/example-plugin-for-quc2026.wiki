@@ -25,6 +25,12 @@ Install dependencies:
 ```bash
 uv sync
 ```
+Run the tests with command line:
+
+
+```bash
+pytest test
+```
 
 ---
 
@@ -48,13 +54,16 @@ Some data has been added to a geopackage found in the repository's folder `examp
 
 ---
 
-# Step 3: Live demo: debugging using debugpy
+# Step 3: Checkout to a broken revision
 
 Checkout to a version of the plugin having a bug with raster layers:
 
 ```bash
 git checkout raster-bug
 ```
+
+> [!note]
+> Instructor will demonstrate a live demo of debugging at this point.
 
 ---
 
@@ -66,7 +75,10 @@ git checkout raster-bug
 > F10 -> Step to next line of code <br>
 > F11 -> Step into a function
 
+
 Try to catch the same bug using debugger and unit tests. Use `test\map_tool\test_painter_tool.py::test_paint_layer_at_location_does_nothing_if_raster_clicked` as a starting point.
+
+For a Vs Code to discover tests, 
 
 A test can be debugged by right-clicking the play button left from the test function and selecting "Debug Test":
 
@@ -77,6 +89,12 @@ A test can be debugged by right-clicking the play button left from the test func
 > Remember to add a breakpoint first on some line of the test (this can be done by clicking left of the line numbers -> red dot appears)
 
 The test is intentionally incomplete. Use the debugger to check which QgsPointXY to pass to the function to replicate the bug with the test.
+
+<details><summary>Hint if you got stuck</summary>
+<br/>
+See the existing test in the same file `test_paint_layer_at_location_restores_previous_tool_if_tool_was_selected` and how it is using `painter_tool._paint_layer_at_location(at_location)`
+
+</details>
 
 When you get the test to fail, try to come up a solution to fix the bug. The test should pass when the plugin is fixed. Use Plugin Reloader to test your changes to the plugin code without needing to restart QGIS.
 
@@ -102,10 +120,27 @@ Afterwards the button should be visible again:
 
 # Step 5: Debugging a bug causing QGIS to crash
 
+Reset the previous changes
+
+```bash
+git reset --hard HEAD
+```
+
 Checkout to a version of the plugin having a bug causing QGIS to crash:
 
 ```bash
 git checkout qgis-crash-bug
 ```
 
-Investigate the plugin behaviour first by using the plugin in QGIS and the by running the tests. Try to fix the bug.
+Investigate the plugin behaviour first by using the plugin in QGIS and the by running the tests **in a command line**. Try to fix the bug.
+
+<details><summary>Hint if you got stuck</summary>
+<br/>
+
+See the method `_repaint_layer`. It is using renderer's own symbol in line 107 and then resetting renderer in 110...
+
+New symbol can be created with `QgsSymbol.defaultSymbol(layer.geometryType())`.
+
+</details>
+
+
