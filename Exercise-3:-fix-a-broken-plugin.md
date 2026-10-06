@@ -143,4 +143,5 @@ New symbol can be created with `QgsSymbol.defaultSymbol(layer.geometryType())`.
 
 </details>
 
+After fixing the bug, restart QGIS with `qpdt s` and check it works properly now.
 
